@@ -111,6 +111,23 @@ func TestErasureKeepsRecordAndSchedulesDeletion(t *testing.T) {
 	}
 }
 
+// An erasure inside the enquiry window must not leave the contact advertising an
+// "open until" enquiry window — that would read, on the same card as "stop using
+// the data now", as an invitation to send a service message the guest refused.
+func TestErasedContactHasNoOpenEnquiryWindow(t *testing.T) {
+	l := buildLedger(t, []ev{
+		{"2026-03-01", Event{Kind: KindCapture, Key: "e:a@x.com", Email: "a@x.com", Region: India, EnquiryDays: 7, RetentionDays: 365, Marketing: true}},
+		{"2026-03-02", Event{Kind: KindErase, Key: "e:a@x.com", RetentionDays: 365}}, // erased within the 7-day window
+	})
+	c := only(t, ReplayContacts(l, time.UTC))
+	if c.State != StateErased {
+		t.Fatalf("state = %q, want erased", c.State)
+	}
+	if !c.EnquiryWindowEnds.Zero() {
+		t.Fatalf("an erased contact still shows an enquiry window ending %s; it must show none", c.EnquiryWindowEnds)
+	}
+}
+
 // M5: state is derived by replaying entries, so the slice order of the stored
 // events must not change the answer.
 func TestReplayIsOrderIndependent(t *testing.T) {

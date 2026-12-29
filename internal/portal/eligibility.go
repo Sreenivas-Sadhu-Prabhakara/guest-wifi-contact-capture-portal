@@ -133,7 +133,11 @@ func ReplayContacts(l *Ledger, loc *time.Location) []Contact {
 		default:
 			a.c.State = StateWiFiOnly
 		}
-		if !a.c.LastCaptured.Zero() && a.c.EnquiryDays > 0 {
+		// An erased contact must not advertise an open enquiry window. Erasure
+		// means stop using the data for any purpose, so a window still "open
+		// until" a date would invite a service message the guest refused —
+		// contradicting the erasure verdict shown on the same card.
+		if !a.c.LastCaptured.Zero() && a.c.EnquiryDays > 0 && !a.c.Erased {
 			a.c.EnquiryWindowEnds = AddDays(a.c.LastCaptured, a.c.EnquiryDays)
 		}
 		out = append(out, a.c)
