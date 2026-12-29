@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Guest WiFi</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Guest WiFi</span>
+    <span class="sp"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap splash-wrap">
+  <section class="card splash" id="splash">
+    <p class="empty" id="loading">Loading&hellip;</p>
+
+    <div id="not-ready" hidden>
+      <h1 id="nr-name">Guest WiFi</h1>
+      <p class="banner warn">This WiFi portal has not been set up yet. Please ask the front desk.</p>
+    </div>
+
+    <form class="form" id="splash-form" hidden>
+      <h1 id="biz-name">Guest WiFi</h1>
+      <p class="splash-tag" id="biz-tagline"></p>
+
+      <div class="field" id="f-name" hidden>
+        <label for="g-name">Your name</label>
+        <input type="text" id="g-name" maxlength="120" autocomplete="name">
+      </div>
+      <div class="field" id="f-email" hidden>
+        <label for="g-email">Email</label>
+        <input type="email" id="g-email" maxlength="200" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field" id="f-phone" hidden>
+        <label for="g-phone">Phone</label>
+        <input type="tel" id="g-phone" maxlength="40" autocomplete="tel" inputmode="tel">
+      </div>
+
+      <div class="consent">
+        <p class="splash-notice" id="consent-text"></p>
+        <label class="consent-check"><input type="checkbox" id="g-consent"> <span>I have read and agree to the above.</span></label>
+        <label class="consent-check" id="f-marketing" hidden><input type="checkbox" id="g-marketing"> <span id="marketing-text"></span></label>
+      </div>
+
+      <p class="flash" id="splash-flash" role="status" aria-live="polite" hidden></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="go">Get online</button>
+      </div>
+      <p class="splash-foot">This page records your consent only. Internet access is provided by the venue's own network.</p>
+    </form>
+
+    <div id="done" hidden>
+      <h1>You're all set</h1>
+      <p class="splash-wifi" id="wifi-instructions"></p>
+      <p class="splash-notice" id="review-prompt" hidden></p>
+      <div class="btnrow">
+        <a class="btn primary" id="review-link" href="#" target="_blank" rel="noreferrer" hidden>Leave a review</a>
+      </div>
+      <p class="splash-foot" id="marketing-ack" hidden></p>
+    </div>
+  </section>
+</main>
+
+<script src="assets/portal.js"></script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

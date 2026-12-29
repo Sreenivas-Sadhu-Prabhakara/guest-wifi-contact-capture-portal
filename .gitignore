@@ -1,0 +1,17 @@
+# the built binary
+/guest-wifi-contact-capture-portal
+/guest-wifi-contact-capture-portal.exe
+
+# the data file — guests' contacts and consent; never commit it
+*-data.json
+*-data.json.tmp-*
+contacts.csv
+consent-ledger.csv
+
+# working directory and OS litter
+.tmp/
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

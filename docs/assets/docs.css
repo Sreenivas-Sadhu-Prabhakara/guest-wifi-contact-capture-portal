@@ -1,0 +1,36 @@
+/* Explainer page styles, built on the shared kit's tokens. */
+
+.band { margin: 30px 0; }
+.band h2 { font-size: 1.25rem; margin: 0 0 10px; }
+.band p { font-size: .95rem; color: var(--ink-2); line-height: 1.6; margin: 0 0 12px; max-width: 74ch; }
+.band ul { margin: 0 0 12px; padding-left: 20px; }
+.band li { font-size: .95rem; color: var(--ink-2); line-height: 1.6; margin: 5px 0; max-width: 74ch; }
+.band strong { color: var(--ink); }
+.band a { color: var(--tool-text); }
+
+.note { font-size: .85rem; color: var(--ink-3); }
+.made-up { font-size: .82rem; color: var(--warn); font-style: italic; }
+.check { font-size: .85rem; color: var(--ink-3); border-left: 3px solid var(--tool); padding-left: 12px; }
+
+.example { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 16px 18px; margin: 0 0 14px; border-top: 3px solid var(--tool); }
+.example em { color: var(--tool-text); font-style: normal; font-weight: 600; }
+
+.code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+  overflow-x: auto; font-family: var(--mono); font-size: .82rem; color: var(--ink); line-height: 1.5; }
+.code code { font: inherit; color: inherit; }
+
+.rules-table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: .88rem; }
+.rules-table th, .rules-table td { text-align: left; vertical-align: top; padding: 10px 12px;
+  border-bottom: 1px solid var(--line); }
+.rules-table th { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+.rules-table td { color: var(--ink-2); line-height: 1.5; }
+.rules-table td.ok { color: var(--ok); font-family: var(--mono); font-size: .76rem; white-space: nowrap; }
+
+@media (max-width: 620px) {
+  .rules-table, .rules-table thead, .rules-table tbody, .rules-table tr, .rules-table th, .rules-table td { display: block; }
+  .rules-table thead { display: none; }
+  .rules-table tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; padding: 6px 10px; }
+  .rules-table td { border: none; padding: 6px 2px; }
+  .rules-table td.ok { padding-top: 0; }
+}

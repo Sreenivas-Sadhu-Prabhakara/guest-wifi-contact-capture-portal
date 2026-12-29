@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="description" content="A self-hosted guest-WiFi captive-portal splash that, with explicit consent, captures a guest's email or phone and offers a review prompt, keeping consent as an append-only hash-chained ledger. For small properties in India and the Philippines. Part of Open MSME.">
+<title>Guest-WiFi Contact Capture Portal · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Guest-WiFi Capture <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="tag" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tourism &amp; hospitality · India and the Philippines</p>
+    <h1>Guest-WiFi contact capture portal</h1>
+    <p class="lede">When a guest books through an OTA, the OTA keeps the contact. The property never learns who stayed, so it cannot invite them back for a direct booking. This is a self-hosted WiFi splash that, with the guest's explicit consent, captures an email or phone and offers a review prompt — turning a WiFi login into a direct relationship the property owns.</p>
+    <div class="who">
+      <span class="pill">Homestays, small hotels, cafes, resorts</span>
+      <span class="pill reg">DPDP 2023 (IN) · RA 10173 (PH) · TCCCPR 2018</span>
+      <span class="pill">Runs on your machine · no outbound calls</span>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>What it does</h2>
+    <p>You run one small program on a computer on your network and point your router's captive-portal (walled-garden) landing page at it. A guest who joins your WiFi sees your branded splash:</p>
+    <ul>
+      <li>They read your <strong>privacy notice</strong> and tick to agree. The splash will not capture anyone until you have written that notice.</li>
+      <li>They give an <strong>email or phone</strong> (you choose which fields to ask for).</li>
+      <li>They may <strong>separately</strong> tick an optional marketing opt-in. Ticking in for WiFi is not ticking in for marketing.</li>
+      <li>They see your <strong>WiFi instructions</strong> and a <strong>review prompt</strong> with a link they tap on their own device.</li>
+    </ul>
+    <p>Every capture, withdrawal and erasure goes into an <strong>append-only, hash-chained consent ledger</strong>. Who may be marketed, whose enquiry window is open, and who is due for erasure are all worked out by replaying that ledger — never from a stored total. You can export the marketing-consented contacts as a CSV and verify the ledger has not been altered.</p>
+  </section>
+
+  <section class="band">
+    <h2>A worked example</h2>
+    <p class="made-up">The names and numbers below are made up, to show the shape. The tool starts empty.</p>
+    <div class="example">
+      <p><strong>Seaview Homestay</strong> (Goa, India) sets its enquiry window to <strong>7 days</strong> and its minimum retention to <strong>365 days</strong>, both pre-filled from the rules below.</p>
+      <ul>
+        <li><strong>1 March 2026, 10:00</strong> — Asha joins the WiFi, agrees to the notice, and ticks the marketing opt-in. Entry #1 (capture, marketing = yes). She is now <em>marketable</em>; her enquiry window runs to <strong>8 March 2026</strong> (1 March + 7 days).</li>
+        <li><strong>1 March 2026</strong> — Ben joins and agrees, but does not tick marketing. Entry #2 (capture, marketing = no). He is <em>WiFi only</em> — he will never appear in a marketing export.</li>
+        <li><strong>10 May 2026</strong> — Asha asks to be erased. Entry #3 (erasure). Stop using her data now; keep the record until <strong>10 May 2027</strong> (10 May + 365 days), then delete it.</li>
+      </ul>
+      <p>The marketing export now contains <strong>no one</strong>: Ben never consented and Asha asked to be erased. The dashboard says exactly that, rather than showing an empty list that reads as "all clear".</p>
+    </div>
+    <p class="check">Hand-check the dates: 1 March + 7 days = 8 March. 10 May 2026 + 365 days = 10 May 2027 (2026 is not a leap year, and February 2027 is already past, so it is a clean year). These are the two figures the tool computes.</p>
+  </section>
+
+  <section class="band">
+    <h2>The rules it cites</h2>
+    <table class="rules-table">
+      <thead><tr><th>Rule</th><th>What the tool relies on</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Digital Personal Data Protection Act, 2023 &amp; DPDP Rules, 2025 (India)</td>
+          <td>Consent, notice, security, breach and data-subject rights. The main duties are <strong>not in force until mid-May 2027</strong> (given as 13 May 2027); build for then, it is not required of you now. Erasure means stop-using-now and keep the record for the one-year minimum before deleting.</td>
+          <td class="ok">confirmed 2026-12-22</td>
+        </tr>
+        <tr>
+          <td>TCCCPR, 2018 (TRAI), amended to 2026 (India)</td>
+          <td>A promotional SMS needs a registered header and template and the number's consent recorded on the DLT system. A WiFi sign-in is not that. An enquiry allows messages for only 7 days.</td>
+          <td class="ok">confirmed 2026-12-22</td>
+        </tr>
+        <tr>
+          <td>Data Privacy Act of 2012 (RA 10173, Philippines)</td>
+          <td>Processing needs the data subject's freely-given, specific, informed consent (s.3(b)); s.16 gives rights to be informed, object, access, correct and order blocking/erasure. No fixed retention or enquiry figure, so in PH those windows are your own policy.</td>
+          <td class="ok">confirmed 2026-12-29</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">The exact figures (enquiry window, minimum retention) are editable in the tool. A figure the tool cannot source for your region is shown as your own policy, marked "check current rules", never presented as settled law.</p>
+  </section>
+
+  <section class="band">
+    <h2>How to run it</h2>
+    <p>You need <a href="https://go.dev/dl/">Go 1.25 or newer</a>. From the repository:</p>
+    <pre class="code" tabindex="0"><code>go build -o guest-wifi-contact-capture-portal .
+./guest-wifi-contact-capture-portal            # dashboard at http://127.0.0.1:8080/
+                                               # guest splash at http://127.0.0.1:8080/portal</code></pre>
+    <p>It listens on loopback only and stores everything in <code>guest-wifi-contact-capture-portal-data.json</code> beside the binary (change with <code>-data</code>). To let guests on your network reach the splash, bind it to your LAN address and point your router's captive-portal landing page at <code>/portal</code>:</p>
+    <pre class="code" tabindex="0"><code>./guest-wifi-contact-capture-portal -addr 192.168.1.10:8080</code></pre>
+    <p>The data file holds guests' contacts and consent. Keep it readable only by you (the tool writes it <code>0600</code>), back it up, and do not commit it.</p>
+  </section>
+
+  <section class="band">
+    <h2>What it does not do</h2>
+    <ul>
+      <li><strong>It does not open the internet.</strong> Your router grants access; this is the splash and the consent record behind it.</li>
+      <li><strong>It sends nothing.</strong> No email, SMS or WhatsApp leaves this tool. It prepares your marketing list; you send from your own registered channel.</li>
+      <li><strong>It cannot see your DLT registration (India).</strong> A contact being marketable here does not make an SMS to them lawful; check your DLT consent first.</li>
+      <li><strong>It does not sync between devices.</strong> The data is one file on one machine.</li>
+      <li><strong>It does not make you compliant.</strong> It shows the rules you work within and keeps an honest record; the obligations remain yours.</li>
+      <li>The CSV layouts are this tool's own, not a prescribed government form.</li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <h2>Part of Open MSME</h2>
+    <p>Open-source tools for micro and small businesses in India and the Philippines. See the other tourism &amp; hospitality tools — for example the <a href="https://sreenivas-sadhu-prabhakara.github.io/commission-free-direct-booking-page/">Commission-Free Direct Booking Page</a> and the <a href="https://sreenivas-sadhu-prabhakara.github.io/ota-true-net-direct-price-calculator/">OTA True-Net &amp; Direct-Price Calculator</a> — on the <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME hub</a>.</p>
+  </section>
+
+</main>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
